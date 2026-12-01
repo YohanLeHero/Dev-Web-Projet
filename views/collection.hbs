@@ -1,0 +1,99 @@
+
+<section class="page-container">
+    <header class="page-header">
+        <p class="page-eyebrow">MY COLLECTION</p>
+        <h1>Ma collection</h1>
+        <p>Retrouve toutes les cartes que tu as obtenues.</p>
+    </header>
+
+    <section class="collection-filters">
+        <input
+            type="search"
+            id="collection-search"
+            placeholder="Rechercher un personnage..."
+        >
+
+        <select id="collection-game">
+            <option value="">Tous les jeux</option>
+            {{#each games}}
+                <option value="{{this}}">{{this}}</option>
+            {{/each}}
+        </select>
+
+        <select id="collection-genre">
+            <option value="">Tous les genres</option>
+            {{#each genres}}
+                <option value="{{this}}">{{this}}</option>
+            {{/each}}
+        </select>
+
+        <select id="collection-rarity">
+            <option value="">Toutes les raretés</option>
+            {{#each rarities}}
+                <option value="{{this}}">{{this}}</option>
+            {{/each}}
+        </select>
+    </section>
+
+    <p class="collection-count">
+        Cartes possédées : <strong>{{totalCards}}</strong>
+    </p>
+
+    <div class="collection-grid" id="collection-grid">
+        {{#each cartes}}
+            <article
+                class="collection-card"
+                data-name="{{this.Nom_Personage}}"
+                data-game="{{this.Nom_Jeu}}"
+                data-genre="{{this.Nom_Style}}"
+                data-rarity="{{this.Rarete}}"
+                data-image="/api/cards/{{this.Id_Carte}}/image"
+                data-description="{{this.Description}}"
+            >
+                <div class="collection-image-container">
+                    <img
+                        src="/api/cards/{{this.Id_Carte}}/image"
+                        alt="{{this.Nom_Personage}}"
+                        class="collection-image"
+                        loading="lazy"
+                    >
+
+                    {{#if this.Quantite}}
+                        {{#if (gt this.Quantite 1)}}
+                            <span class="duplicate-badge">×{{this.Quantite}}</span>
+                        {{/if}}
+                    {{/if}}
+                </div>
+
+                <div class="collection-card-info">
+                    <h3>{{this.Nom_Personage}}</h3>
+                    <p>{{this.Nom_Jeu}}</p>
+                    <span class="rarity-tag">{{this.Rarete}}</span>
+                </div>
+            </article>
+        {{else}}
+            <p class="empty-message">
+                Ta collection est encore vide. Ouvre un booster pour obtenir des cartes !
+            </p>
+        {{/each}}
+    </div>
+</section>
+
+<div class="card-modal" id="card-modal" hidden>
+    <div class="card-modal-overlay" id="modal-overlay"></div>
+
+    <div class="card-modal-content">
+        <button type="button" class="modal-close" id="modal-close">×</button>
+        <img id="modal-image" src="" alt="">
+        <div class="modal-info">
+            <h2 id="modal-name"></h2>
+            <p id="modal-game"></p>
+            <p id="modal-description"></p>
+            <span id="modal-rarity" class="rarity-tag"></span>
+            <p id="modal-genre"></p>
+            <p id="modal-quantity"></p>
+        </div>
+    </div>
+</div>
+
+<script src="/js/collection.js" defer></script>

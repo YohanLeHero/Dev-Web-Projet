@@ -1,0 +1,72 @@
+
+<section class="page-container">
+    <header class="page-header">
+        <p class="page-eyebrow">CARD COLLECTION</p>
+        <h1>Choisis ton booster</h1>
+        <p>Découvre de nouvelles cartes et complète ta collection.</p>
+    </header>
+
+    <form action="/boosters" method="GET" class="filters">
+        <div class="filter-group">
+            <label for="game-filter">Jeu</label>
+            <select name="game" id="game-filter">
+                <option value="">Tous les jeux</option>
+                {{#each games}}
+                    <option value="{{this}}" {{#if (eq ../selectedGame this)}}selected{{/if}}>
+                        {{this}}
+                    </option>
+                {{/each}}
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="genre-filter">Genre</label>
+            <select name="genre" id="genre-filter">
+                <option value="">Tous les genres</option>
+                {{#each genres}}
+                    <option value="{{this}}" {{#if (eq ../selectedGenre this)}}selected{{/if}}>
+                        {{this}}
+                    </option>
+                {{/each}}
+            </select>
+        </div>
+
+        <button type="submit" class="primary-button">Filtrer</button>
+        <a href="/boosters" class="secondary-button">Réinitialiser</a>
+    </form>
+
+    <div class="booster-grid">
+        {{#each boosters}}
+            <article class="booster-card">
+                <a href="/boosters/{{this.Id_Booster}}/open" class="booster-image-link">
+                    <img
+                        src="/boosters/{{this.Id_Booster}}/image"
+                        alt="{{this.Nom}}"
+                        class="booster-image"
+                    >
+                </a>
+
+                <div class="booster-card-content">
+                    <h2>{{this.Nom}}</h2>
+
+                    <p>{{this.NombreCartes}} cartes disponibles</p>
+
+                    <div class="booster-tags">
+                        {{#each this.Jeux}}
+                            <span class="tag">{{this}}</span>
+                        {{/each}}
+                    </div>
+
+                    <a
+                        href="/boosters/{{this.Id_Booster}}/open"
+                        class="primary-button booster-open-button"
+                    >
+                        Ouvrir le booster
+                    </a>
+                </div>
+            </article>
+        {{else}}
+            <p class="empty-message">Aucun booster disponible.</p>
+        {{/each}}
+    </div>
+</section>

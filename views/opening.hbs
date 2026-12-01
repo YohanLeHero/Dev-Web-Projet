@@ -1,0 +1,85 @@
+
+<section
+  class="opening-page"
+  id="openingPage"
+  data-booster-id="{{booster.Id_Booster}}"
+  data-open-url="/boosters/{{booster.Id_Booster}}/open"
+>
+  <a href="/boosters" class="opening-back-link">← Retour aux boosters</a>
+
+  <header class="opening-header">
+    <p class="opening-eyebrow">COLLECTION DE CARTES</p>
+    <h1>{{booster.Nom}}</h1>
+    <p class="opening-description">
+      Prépare-toi à découvrir tes nouvelles cartes !
+    </p>
+  </header>
+
+  <div class="opening-booster" id="boosterPreview">
+    <img
+      src="/boosters/{{booster.Id_Booster}}/image"
+      alt="{{booster.Nom}}"
+      class="opening-booster-image"
+    >
+  </div>
+
+  <button type="button" class="opening-button" id="openBoosterButton">
+    Ouvrir le booster
+  </button>
+
+  <p class="opening-message" id="openingMessage" aria-live="polite"></p>
+
+  <section class="cards-opening" id="cardsOpening" hidden>
+    <div class="opening-progress">
+      Carte <span id="currentCardNumber">1</span>
+      / <span id="totalCards">0</span>
+    </div>
+
+    <div class="opening-card-area" id="cardArea">
+      <div class="opening-card" id="openingCard" role="button" tabindex="0"
+           aria-label="Retourner la carte">
+        <div class="opening-card-inner" id="openingCardInner">
+
+          <div class="opening-card-face opening-card-back">
+            <div class="card-back-decoration">
+              <span class="card-back-symbol">✦</span>
+              <span class="card-back-title">COLLECTION</span>
+              <span class="card-back-symbol">✦</span>
+            </div>
+          </div>
+
+          <div class="opening-card-face opening-card-front">
+            <img id="revealedCardImage" src="" alt="">
+            <div class="revealed-card-info">
+              <h2 id="revealedCardName"></h2>
+              <p id="revealedCardGame"></p>
+              <span id="revealedCardRarity" class="card-rarity"></span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <p class="swipe-instruction" id="swipeInstruction">
+      Appuie sur la carte pour la retourner, puis glisse à gauche ou à droite.
+    </p>
+
+    <button type="button" class="opening-button" id="nextCardButton" hidden>
+      Carte suivante →
+    </button>
+
+    <div class="opening-finished" id="openingFinished" hidden>
+      <h2>Ouverture terminée !</h2>
+      <p>Toutes tes cartes ont été ajoutées à ta collection.</p>
+      <a href="/collection" class="opening-button opening-link-button">
+        Voir ma collection
+      </a>
+      <a href="/boosters" class="opening-secondary-link">
+        Retour aux boosters
+      </a>
+    </div>
+  </section>
+</section>
+
+<script src="/js/opening.js" defer></script>
