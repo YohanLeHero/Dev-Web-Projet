@@ -36,9 +36,9 @@ app.use(session({
 }));
 
 // Routes
-//app.use("/api/cards", cardsRouter);
-//app.use("/oui", allCardsRouter);
-//app.use("/oui", pagesRouter);
+app.use("/api/cards", cardsRouter);
+app.use("/allCards", allCardsRouter);
+app.use("/", pagesRouter);
 
 // Démarrage du serveur
 app.listen(3000, () => {
