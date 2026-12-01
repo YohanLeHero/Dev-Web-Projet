@@ -1,4 +1,4 @@
-
+//Pour vider la base des donnee ne laisse le pas dans projet final
 import Database from "better-sqlite3";
 
 const db = new Database("database.db");

@@ -9,7 +9,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import cardsRouter from "./routes/cards.js";
-// import pagesRouter from "./routes/pages.js";
 import boostersRouter from "./routes/boosters.js";
 import collectionRouter from "./routes/collection.js";
 
@@ -35,7 +34,6 @@ app.use("/collection", collectionRouter);
 app.get("/", (req, res) => {
     res.redirect("/boosters");
 });
-// app.use("/", pagesRouter);
 
 app.listen(3000, () => {
     console.log("Serveur démarré : http://localhost:3000");

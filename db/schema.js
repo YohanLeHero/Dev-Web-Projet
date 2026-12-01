@@ -6,19 +6,11 @@ import {
   primaryKey
 } from "drizzle-orm/sqlite-core";
 
-// ==========================================
-// Стили игр
-// ==========================================
-
 export const StylesDeJeu = sqliteTable("StylesDeJeu", {
   Id_Style: integer("Id_Style").primaryKey({ autoIncrement: true }),
   Nom: text("Nom").notNull(),
   Description: text("Description")
 });
-
-// ==========================================
-// Игры
-// ==========================================
 
 export const Jeux = sqliteTable("Jeux", {
   Id_Jeu: integer("Id_Jeu").primaryKey({ autoIncrement: true }),
@@ -36,9 +28,6 @@ export const Jeux = sqliteTable("Jeux", {
     .references(() => StylesDeJeu.Id_Style)
 });
 
-// ==========================================
-// Карты
-// ==========================================
 
 export const Cartes = sqliteTable("Cartes", {
   Id_Carte: integer("Id_Carte").primaryKey({ autoIncrement: true }),
@@ -56,9 +45,6 @@ export const Cartes = sqliteTable("Cartes", {
     .references(() => Jeux.Id_Jeu)
 });
 
-// ==========================================
-// Пользователи
-// ==========================================
 
 export const Utilisateurs = sqliteTable("Utilisateurs", {
   Id_Utilisateur: integer("Id_Utilisateur").primaryKey({ autoIncrement: true }),
@@ -69,9 +55,6 @@ export const Utilisateurs = sqliteTable("Utilisateurs", {
     .default(false)
 });
 
-// ==========================================
-// Бустеры
-// ==========================================
 
 export const Boosters = sqliteTable("Boosters", {
   Id_Booster: integer("Id_Booster").primaryKey({ autoIncrement: true }),
@@ -83,10 +66,7 @@ export const Boosters = sqliteTable("Boosters", {
   Image: blob("Image", { mode: "buffer" })
 });
 
-// ==========================================
-// Коллекция пользователя
-// Quantite — количество одинаковых карт
-// ==========================================
+
 
 export const Collection = sqliteTable(
   "Collection",
@@ -108,9 +88,7 @@ export const Collection = sqliteTable(
   ]
 );
 
-// ==========================================
-// Карты, входящие в бустеры
-// ==========================================
+
 
 export const Contient = sqliteTable(
   "Contient",
@@ -130,9 +108,6 @@ export const Contient = sqliteTable(
   ]
 );
 
-// ==========================================
-// История открытий бустеров
-// ==========================================
 
 export const Ouvertures = sqliteTable("Ouvertures", {
   Id_Ouverture: integer("Id_Ouverture").primaryKey({ autoIncrement: true }),
