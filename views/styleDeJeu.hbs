@@ -1,0 +1,11 @@
+{{! page affichant tout les style de jeu dans une list avec leur nom et description}}
+<h1>Styles de jeu</h1>
+<ul class="style-list">
+    {{#each stylesDeJeu}}
+        <li class="style-item">
+            <h2>{{Nom}}</h2>
+            <p>{{Description}}</p>
+        </li>
+    {{else}}
+        <p>Aucun style de jeu dans la base de données.</p>
+    {{/each}}

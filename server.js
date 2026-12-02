@@ -14,6 +14,7 @@ import cardsRouter from "./routes/cards.js";
 import boostersRouter from "./routes/boosters.js";
 import collectionRouter from "./routes/collection.js";
 import pagesRouter from "./routes/pages.js";
+import StylesDeJeuRouter from "./routes/stylesDeJeu.js";
 //import allCardsRouter from "./routes/allCard.js";
 import { db } from "./db/db.js";
 import { Cartes, Jeux, StylesDeJeu } from "./db/schema.js";
@@ -60,6 +61,7 @@ app.use(chargerUtilisateur);
 app.use("/", authRouter);
 app.use("/api/cards", cardsRouter);
 //app.use("/allCards", allCardsRouter);
+app.use("/stylesDeJeu", StylesDeJeuRouter);
 app.use("/", pagesRouter);
 
 app.listen(3000, () => {
