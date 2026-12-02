@@ -7,7 +7,35 @@ import { Cartes } from "../db/schema.js";
 
 const router = express.Router();
 
-// Récupération de l'image d'une carte
+
+function getImageType(image) {
+
+    // PNG
+    if (image.subarray(0, 8).equals(
+        Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])
+    )) {
+        return "image/png";
+    }
+
+    // JPEG
+    if (image.subarray(0, 3).equals(
+        Buffer.from([255, 216, 255])
+    )) {
+        return "image/jpeg";
+    }
+
+    // GIF
+    if (
+        image.subarray(0, 6).toString() === "GIF89a" ||
+        image.subarray(0, 6).toString() === "GIF87a"
+    ) {
+        return "image/gif";
+    }
+
+    return null;
+}
+
+
 router.get("/:id/image", (req, res) => {
     try {
         const id = Number(req.params.id);
@@ -27,29 +55,26 @@ router.get("/:id/image", (req, res) => {
         }
 
         const image = carte.Image;
+        const mimeType = getImageType(image);
 
-        if (image.subarray(0, 8).equals(
-            Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])
-        )) {
-            res.type("image/png");
-        } else if (image.subarray(0, 3).equals(
-            Buffer.from([255, 216, 255])
-        )) {
-            res.type("image/jpeg");
-        } else if (
-            image.subarray(0, 6).toString() === "GIF89a" ||
-            image.subarray(0, 6).toString() === "GIF87a"
-        ) {
-            res.type("image/gif");
-        } else {
-            res.type("application/octet-stream");
+        // Запрещаем SVG и неизвестные форматы
+        if (!mimeType) {
+            return res.status(415).send(
+                "Format d'image non supporté. Utilisez PNG, JPEG ou GIF."
+            );
         }
+
+        res.setHeader("Content-Type", mimeType);
+        res.setHeader("Content-Disposition", "inline");
 
         res.send(image);
 
     } catch (error) {
         console.error(error);
-        res.status(500).send("Erreur lors de la récupération de l'image");
+
+        res.status(500).send(
+            "Erreur lors de la récupération de l'image"
+        );
     }
 });
 

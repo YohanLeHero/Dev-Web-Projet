@@ -1,0 +1,736 @@
+
+/* ========================================
+   1. GLOBAL
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #171326;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.page-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 45px 20px;
+}
+
+.page-header {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.page-header h1,
+.page-header h2 {
+    margin: 10px 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.page-eyebrow,
+.opening-eyebrow {
+    color: #b7a5ff;
+    letter-spacing: 4px;
+    font-size: .8rem;
+}
+
+/* ========================================
+   2. NAVIGATION
+======================================== */
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 75px;
+    padding: 15px 6%;
+    background: #211a35;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.nav-logo {
+    color: #b7a5ff;
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a,
+.opening-back-link,
+.opening-secondary-link {
+    color: #fff;
+    text-decoration: none;
+    transition: color .2s;
+}
+
+.nav-links a:hover,
+.opening-back-link:hover,
+.opening-secondary-link:hover {
+    color: #b7a5ff;
+}
+
+.main-footer {
+    padding: 25px;
+    text-align: center;
+    opacity: .6;
+}
+
+/* ========================================
+   3. BUTTONS
+======================================== */
+
+.primary-button,
+.secondary-button,
+.opening-button {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.primary-button,
+.opening-button {
+    background: #7655df;
+}
+
+.primary-button:hover,
+.opening-button:hover {
+    background: #9276f0;
+    transform: translateY(-2px);
+}
+
+.secondary-button {
+    background: #39314f;
+}
+
+.opening-button {
+    padding: 14px 30px;
+    font-size: 1rem;
+}
+
+.opening-button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+/* ========================================
+   4. FILTERS
+======================================== */
+
+.filters,
+.collection-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: end;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filters select,
+.collection-filters select,
+.collection-filters input {
+    min-width: 160px;
+    padding: 12px;
+    border: 1px solid #554b70;
+    border-radius: 8px;
+    background: #211a35;
+    color: white;
+}
+
+.collection-filters input::placeholder {
+    color: #aaa;
+}
+
+/* ========================================
+   5. FIXED SIZE GRIDS
+======================================== */
+
+.booster-grid,
+.collection-grid,
+.home-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 210px);
+    justify-content: center;
+    align-items: start;
+    gap: 25px;
+}
+
+/* Одинаковый размер элементов */
+
+.booster-card,
+.collection-card,
+.home-card {
+    width: 210px;
+    height: 380px;
+    min-width: 210px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 15px;
+    background: #211a35;
+    transition: transform .25s;
+}
+
+.booster-card:hover,
+.collection-card:hover,
+.home-card:hover {
+    transform: translateY(-6px);
+}
+
+/* ========================================
+   6. CARD IMAGES
+======================================== */
+
+.booster-image,
+.collection-image,
+.home-card img {
+    display: block;
+    width: 100%;
+    height: 270px;
+    padding: 8px;
+    object-fit: contain;
+}
+
+.collection-image-container {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.collection-image {
+    object-fit: cover;
+}
+
+/* ========================================
+   7. CARD INFORMATION
+======================================== */
+
+.booster-card-content,
+.collection-card-info,
+.home-card div {
+    height: 110px;
+    padding: 12px;
+    overflow: hidden;
+}
+
+.booster-card-content h2,
+.collection-card-info h3 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+}
+
+.collection-card-info,
+.collection-card-info h3,
+.collection-card-info p,
+.collection-card-info span {
+    color: white;
+}
+
+.collection-card-info p {
+    margin: 5px 0;
+    opacity: .8;
+}
+
+.collection-card-info h3,
+.collection-card-info p {
+    text-shadow: 0 1px 3px rgba(0,0,0,.7);
+}
+
+.booster-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 8px 0;
+}
+
+.tag,
+.rarity-tag {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #39314f;
+    font-size: .8rem;
+}
+
+.booster-open-button {
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.duplicate-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #7655df;
+    color: white;
+    font-weight: bold;
+}
+
+.collection-count {
+    margin-bottom: 20px;
+}
+
+.empty-message {
+    padding: 30px;
+    text-align: center;
+    opacity: .7;
+}
+
+/* ========================================
+   8. CARD MODAL
+======================================== */
+
+.card-modal[hidden] {
+    display: none !important;
+}
+
+.card-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.card-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.85);
+}
+
+.card-modal-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    width: min(700px, 100%);
+    max-height: 90vh;
+    padding: 25px;
+    overflow-y: auto;
+    border-radius: 15px;
+    background: #211a35;
+    color: white;
+}
+
+.card-modal-content > img {
+    width: 45%;
+    max-height: 500px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.modal-info {
+    flex: 1;
+    color: white;
+}
+
+.modal-info h2 {
+    margin-bottom: 15px;
+    color: white;
+}
+
+.modal-info p {
+    color: #eee;
+    line-height: 1.6;
+}
+
+.modal-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    border: 0;
+    background: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+/* ========================================
+   9. HOME PAGE
+======================================== */
+
+.home-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 430px;
+    padding: 50px 20px;
+    background: radial-gradient(circle at center, #49346e, #171326);
+    text-align: center;
+}
+
+.home-hero-content {
+    max-width: 750px;
+}
+
+.home-hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+}
+
+.home-hero-content > p:not(.page-eyebrow) {
+    line-height: 1.8;
+    opacity: .8;
+}
+
+.home-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.home-section,
+.home-call-to-action {
+    max-width: 1200px;
+    margin: auto;
+    padding: 50px 20px;
+}
+
+.home-call-to-action {
+    text-align: center;
+}
+
+/* ========================================
+   10. BOOSTER OPENING
+======================================== */
+
+.opening-page {
+    max-width: 1000px;
+    margin: auto;
+    padding: 35px 20px 70px;
+    text-align: center;
+}
+
+.opening-back-link {
+    display: block;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.opening-header h1 {
+    margin: 10px 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.opening-description {
+    opacity: .7;
+}
+
+.opening-booster {
+    margin: 35px auto;
+}
+
+.opening-booster-image {
+    width: 220px;
+    max-width: 75%;
+    height: 300px;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,.4));
+}
+
+.opening-message {
+    min-height: 25px;
+    margin: 20px 0;
+}
+
+.opening-message.error {
+    color: #ff7777;
+}
+
+.cards-opening {
+    margin-top: 40px;
+}
+
+.opening-progress {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.opening-card-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 430px;
+    perspective: 1200px;
+}
+
+.opening-card {
+    width: 270px;
+    height: 390px;
+    cursor: pointer;
+    outline: none;
+    touch-action: pan-y;
+}
+
+.opening-card:focus-visible {
+    outline: 3px solid #b7a5ff;
+    outline-offset: 6px;
+    border-radius: 16px;
+}
+
+.opening-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform .65s ease;
+}
+
+.opening-card-inner.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.opening-card-face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.35);
+    backface-visibility: hidden;
+}
+
+.opening-card-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 5px solid #b7a5ff;
+    background: linear-gradient(145deg, #30205d, #7655df);
+}
+
+.card-back-decoration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    width: 85%;
+    height: 90%;
+    border: 2px solid rgba(255,255,255,.6);
+    border-radius: 12px;
+    color: white;
+}
+
+.card-back-symbol {
+    font-size: 3rem;
+}
+
+.card-back-title {
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+.opening-card-front {
+    transform: rotateY(180deg);
+    background: #211a35;
+    color: white;
+}
+
+.opening-card-front img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+}
+
+.revealed-card-info {
+    padding: 12px;
+}
+
+.revealed-card-info h2 {
+    margin: 0 0 5px;
+    font-size: 1.1rem;
+}
+
+.revealed-card-info p {
+    margin: 4px 0;
+    opacity: .7;
+}
+
+.card-rarity {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: #7655df;
+    font-size: .8rem;
+}
+
+.swipe-instruction {
+    margin: 15px 0 20px;
+    opacity: .7;
+}
+
+.opening-finished {
+    margin-top: 30px;
+}
+
+.opening-finished h2 {
+    font-size: 2rem;
+}
+
+.opening-link-button {
+    margin: 20px 0;
+}
+
+.opening-secondary-link {
+    display: block;
+    margin-top: 15px;
+}
+
+/* ========================================
+   11. RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+    .main-navigation {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .card-modal-content {
+        flex-direction: column;
+        max-height: 90vh;
+    }
+
+    .card-modal-content > img {
+        width: 75%;
+        max-height: 300px;
+    }
+
+    .opening-card-area {
+        min-height: 380px;
+    }
+}
+
+@media (max-width: 480px) {
+    .booster-grid,
+    .collection-grid,
+    .home-card-grid {
+        grid-template-columns: repeat(auto-fill, 160px);
+        gap: 15px;
+    }
+
+    .booster-card,
+    .collection-card,
+    .home-card {
+        width: 160px;
+        min-width: 160px;
+        height: 320px;
+    }
+
+    .booster-image,
+    .collection-image,
+    .home-card img {
+        height: 220px;
+    }
+
+    .booster-card-content,
+    .collection-card-info,
+    .home-card div {
+        height: 100px;
+        padding: 10px;
+    }
+
+    .opening-card {
+        width: 235px;
+        height: 350px;
+    }
+
+    .opening-card-front img {
+        height: 255px;
+    }
+
+    .opening-card-area {
+        min-height: 380px;
+    }
+}
+/* NAVIGATION */
+.navbar {
+    width: 100%;
+    background: #1e293b;
+    padding: 18px 0;
+    margin-bottom: 30px;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: #38bdf8;
+}
+
+@media (max-width: 600px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+}

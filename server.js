@@ -1,3 +1,9 @@
+
+import hbs from "hbs";
+
+hbs.registerHelper("eq", (a, b) => a === b);
+hbs.registerHelper("gt", (a, b) => Number(a) > Number(b));
+
 import express from "express";
 import session from "express-session";
 import path from "node:path";
@@ -5,6 +11,8 @@ import { fileURLToPath } from "node:url";
 
 import authRouter from "./routes/auth.js";
 import cardsRouter from "./routes/cards.js";
+import boostersRouter from "./routes/boosters.js";
+import collectionRouter from "./routes/collection.js";
 import pagesRouter from "./routes/pages.js";
 import allCardsRouter from "./routes/allCard.js";
 import { db } from "./db/db.js";
@@ -17,15 +25,23 @@ const app = express();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Configuration de Handlebars
-app.set("view engine", "hbs");
-app.set("views", path.join(__dirname, "views"));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-// Fichiers statiques
 app.use(express.static(path.join(__dirname, "public"), {
     index: false
 }));
 
+app.set("view engine", "hbs");
+app.set("views", path.join(__dirname, "views"));
+
+app.use("/api/cards", cardsRouter);
+app.use("/boosters", boostersRouter);
+app.use("/collection", collectionRouter);
+
+app.get("/", (req, res) => {
+    res.redirect("/boosters");
+});
 // Lecture des formulaires (req.body)
 app.use(express.urlencoded({ extended: false }));
 
@@ -46,7 +62,6 @@ app.use("/api/cards", cardsRouter);
 app.use("/allCards", allCardsRouter);
 app.use("/", pagesRouter);
 
-// Démarrage du serveur
 app.listen(3000, () => {
     console.log("Serveur démarré : http://localhost:3000");
 });
