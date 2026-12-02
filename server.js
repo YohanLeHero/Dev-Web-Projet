@@ -14,7 +14,7 @@ import cardsRouter from "./routes/cards.js";
 import boostersRouter from "./routes/boosters.js";
 import collectionRouter from "./routes/collection.js";
 import pagesRouter from "./routes/pages.js";
-import allCardsRouter from "./routes/allCard.js";
+//import allCardsRouter from "./routes/allCard.js";
 import { db } from "./db/db.js";
 import { Cartes, Jeux, StylesDeJeu } from "./db/schema.js";
 import { eq } from "drizzle-orm";
@@ -59,7 +59,7 @@ app.use(chargerUtilisateur);
 // Routes
 app.use("/", authRouter);
 app.use("/api/cards", cardsRouter);
-app.use("/allCards", allCardsRouter);
+//app.use("/allCards", allCardsRouter);
 app.use("/", pagesRouter);
 
 app.listen(3000, () => {
