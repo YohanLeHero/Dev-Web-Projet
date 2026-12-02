@@ -6,6 +6,10 @@ import { fileURLToPath } from "node:url";
 import authRouter from "./routes/auth.js";
 import cardsRouter from "./routes/cards.js";
 import pagesRouter from "./routes/pages.js";
+import allCardsRouter from "./routes/allCard.js";
+import { db } from "./db/db.js";
+import { Cartes, Jeux, StylesDeJeu } from "./db/schema.js";
+import { eq } from "drizzle-orm";
 import { chargerUtilisateur } from "./middlewares/auth.js";
 
 const app = express();
@@ -39,6 +43,7 @@ app.use(chargerUtilisateur);
 // Routes
 app.use("/", authRouter);
 app.use("/api/cards", cardsRouter);
+app.use("/allCards", allCardsRouter);
 app.use("/", pagesRouter);
 
 // Démarrage du serveur
