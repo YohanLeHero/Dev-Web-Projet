@@ -8,6 +8,7 @@
     "dev": "nodemon server.js",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
+    "db:seed": "node db/seed.js",
     "db:seed:users": "node db/seed-utilisateurs.js"
   },
   "keywords": [],

@@ -1,0 +1,14 @@
+{{! show all cards in a grid view with their images, names and game under it}}
+
+<div class="grid">
+    {{#each cartes}}
+        <article class="card">
+            <img src="/api/cards/{{Id_Carte}}/image" alt="{{Nom_Personage}}">
+            <h3>{{Nom_Personage}}</h3>
+            <p>{{Jeu}}</p>
+            <p class="card-rarity">{{Rarete}}</p>
+        </article>
+    {{else}}
+        <p>Aucune carte dans la base de données.</p>
+    {{/each}}
+</div>

@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import authRouter from "./routes/auth.js";
 import cardsRouter from "./routes/cards.js";
 import pagesRouter from "./routes/pages.js";
-import allCardsRouter from "./routes/allCard.js";
+import allCardsRouter from "./routes/allCards.js";
 import { db } from "./db/db.js";
 import { Cartes, Jeux, StylesDeJeu } from "./db/schema.js";
 import { eq } from "drizzle-orm";
