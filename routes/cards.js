@@ -9,7 +9,6 @@ const router = express.Router();
 
 
 function getImageType(image) {
-
     // PNG
     if (image.subarray(0, 8).equals(
         Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])

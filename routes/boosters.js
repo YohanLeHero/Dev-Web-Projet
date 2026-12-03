@@ -26,7 +26,6 @@ function getUser() {
 }
 
 function getImageType(image) {
-
     if (image.toString("utf8").trimStart().startsWith("<svg")) {
         return "image/svg+xml";
     }
