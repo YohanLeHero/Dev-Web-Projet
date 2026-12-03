@@ -12,14 +12,14 @@ import { fileURLToPath } from "node:url";
 import authRouter from "./routes/auth.js";
 import cardsRouter from "./routes/cards.js";
 import boostersRouter from "./routes/boosters.js";
+import boostersCrudRouter from "./routes/boosters-crud.js";
 import collectionRouter from "./routes/collection.js";
-import pagesRouter from "./routes/pages.js";
 import frontPageRouter from "./routes/frontPage.js";
+import stylesCrudRouter from "./routes/styles-crud.js";
+import jeuxCrudRouter from "./routes/jeux-crud.js";
+import cartesCrudRouter from "./routes/cartes-crud.js";
 //import allCardsRouter from "./routes/allCard.js";
-import { db } from "./db/db.js";
-import { Cartes, Jeux, StylesDeJeu } from "./db/schema.js";
-import { eq } from "drizzle-orm";
-import { chargerUtilisateur } from "./middlewares/auth.js";
+import { chargerUtilisateur, requireAuth, requireUser, requireAdmin } from "./middlewares/auth.js";
 
 const app = express();
 
@@ -36,12 +36,6 @@ app.use(express.static(path.join(__dirname, "public"), {
 app.set("view engine", "hbs");
 app.set("views", path.join(__dirname, "views"));
 
-app.use("/api/cards", cardsRouter);
-app.use("/boosters", boostersRouter);
-app.use("/collection", collectionRouter);
-// Lecture des formulaires (req.body)
-app.use(express.urlencoded({ extended: false }));
-
 // Sessions (stockées en mémoire : perdues au redémarrage du serveur)
 app.use(session({
     secret: process.env.SESSION_SECRET ?? "secret-local-dev",
@@ -53,12 +47,31 @@ app.use(session({
 // Rend l'utilisateur connecté disponible dans toutes les vues
 app.use(chargerUtilisateur);
 
-// Routes
+// Accueil public et connexion accessibles à tous.
 app.use("/", frontPageRouter);
 app.use("/", authRouter);
-app.use("/api/cards", cardsRouter);
-//app.use("/allCards", allCardsRouter);
-app.use("/", pagesRouter);
+
+// La création de boosters est réservée à l'admin; les autres pages boosters sont le front utilisateur.
+const requireBoosterRole = (req, res, next) => {
+    const imageUtilisateurOuAdmin = req.method === "GET" && /^\/\d+\/image$/.test(req.path);
+    const creationAdmin = (req.method === "GET" && req.path === "/new") ||
+        (req.method === "POST" && req.path === "/") ||
+        req.path === "/gestion" || req.path.startsWith("/gestion/");
+    if (imageUtilisateurOuAdmin) return requireAuth(req, res, next);
+    if (creationAdmin) return next();
+    return requireUser(req, res, next);
+};
+
+// Pages du front : réservées aux comptes utilisateur.
+app.use("/api/cards", requireAuth, cardsRouter);
+app.use("/boosters", requireBoosterRole, boostersRouter);
+app.use("/collection", requireUser, collectionRouter);
+app.use("/boosters", requireAdmin, boostersCrudRouter);
+
+// Back-office : réservé aux administrateurs.
+app.use("/styles", requireAdmin, stylesCrudRouter);
+app.use("/jeux", requireAdmin, jeuxCrudRouter);
+app.use("/cartes", requireAdmin, cartesCrudRouter);
 
 app.listen(3000, () => {
     console.log("Serveur démarré : http://localhost:3000");

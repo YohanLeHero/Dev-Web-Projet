@@ -2,7 +2,7 @@
 import express from "express";
 import { eq, isNotNull } from "drizzle-orm";
 import { db } from "../db/db.js";
-import { Boosters, Cartes } from "../db/schema.js";
+import { Boosters, Cartes, Jeux } from "../db/schema.js";
 
 const router = express.Router();
 
@@ -42,6 +42,23 @@ router.get('/', (req, res) => {
         .from(Boosters)
         .where(isNotNull(Boosters.Image))
         .all();
+    const featuredItems = [
+        ...db.select({ Nom: Boosters.Nom, Image: Boosters.Image })
+            .from(Boosters)
+            .where(eq(Boosters.MiseEnAvant, true))
+            .all()
+            .map(item => ({ ...item, type: 'Booster', lien: '/boosters' })),
+        ...db.select({ Nom: Cartes.Nom_Personage, Image: Cartes.Image })
+            .from(Cartes)
+            .where(eq(Cartes.MiseEnAvant, true))
+            .all()
+            .map(item => ({ ...item, type: 'Carte', lien: '/collection' })),
+        ...db.select({ Nom: Jeux.Nom, Image: Jeux.Image })
+            .from(Jeux)
+            .where(eq(Jeux.MiseEnAvant, true))
+            .all()
+            .map(item => ({ ...item, type: 'Jeu', lien: '/boosters' }))
+    ].map(item => ({ ...item, imageUrl: item.Image ? toImageDataUrl(item.Image) : null }));
     const seededCard = db.select({ Image: Cartes.Image })
         .from(Cartes)
         .where(eq(Cartes.Nom_Personage, "Link"))
@@ -63,7 +80,8 @@ router.get('/', (req, res) => {
     res.render('frontPage', {
         titre: "TCG Collection",
         boosterImage,
-        cardImage
+        cardImage,
+        featuredItems
     });
 });
 

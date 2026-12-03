@@ -19,6 +19,28 @@
 	{{/if}}
 </section>
 
+{{#if featuredItems.length}}
+<section class="featured-section" aria-label="Éléments mis en avant">
+    <h2>À la une</h2>
+    <div class="featured-grid">
+        {{#each featuredItems}}
+        <article class="featured-card">
+            {{#if imageUrl}}
+                <img src="{{imageUrl}}" alt="{{type}} mis en avant : {{Nom}}">
+            {{else}}
+                <div class="featured-placeholder" aria-hidden="true"></div>
+            {{/if}}
+            <div class="featured-card-info">
+                <span class="featured-label">{{type}} mis en avant</span>
+                <h3>{{Nom}}</h3>
+                <a href="{{lien}}" class="primary-button">Découvrir</a>
+            </div>
+        </article>
+        {{/each}}
+    </div>
+</section>
+{{/if}}
+
 <section class="home-section" aria-label="Explorer la collection TCG">
 	<div class="home-card-grid">
 		<article class="home-card">

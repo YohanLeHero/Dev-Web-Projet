@@ -1,0 +1,7 @@
+<h1>Modifier le style {{style.Nom}}</h1>
+<form method="post" action="/styles/{{style.Id_Style}}">
+    <p><label for="Nom">Nom</label><input id="Nom" name="Nom" type="text" value="{{style.Nom}}" required></p>
+    <p><label for="Description">Description</label><textarea id="Description" name="Description">{{style.Description}}</textarea></p>
+    <button type="submit">Enregistrer</button>
+</form>
+<p><a href="/styles/{{style.Id_Style}}">Retour au style</a></p>

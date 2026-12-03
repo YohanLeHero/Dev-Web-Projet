@@ -1,0 +1,9 @@
+<h1>Styles de jeu</h1>
+<p><a href="/styles/new">Créer un style</a></p>
+<ul>
+    {{#each styles}}
+        <li><a href="/styles/{{Id_Style}}">{{Nom}}</a></li>
+    {{else}}
+        <li>Aucun style pour le moment.</li>
+    {{/each}}
+</ul>

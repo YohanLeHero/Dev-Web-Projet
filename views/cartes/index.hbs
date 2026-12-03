@@ -1,0 +1,18 @@
+<h1>Cartes</h1>
+<p><a href="/cartes/new">Créer une carte</a></p>
+<div class="card-catalog-grid">
+    {{#each cartes}}
+        <a href="/cartes/{{Id_Carte}}" class="card-preview card-catalog-card" data-rarity="{{Rarete}}">
+            <div class="card-preview__art">
+                {{#if Image}}<img src="/api/cards/{{Id_Carte}}/image" alt="{{Nom_Personage}}">{{else}}<span>Choisis une image</span>{{/if}}
+            </div>
+            <div class="card-preview__info">
+                <h3>{{Nom_Personage}}</h3>
+                <p>{{#if Description}}{{Description}}{{else}}Description de la carte{{/if}}</p>
+                <div class="card-preview__footer"><span>{{Rarete}}</span><span>{{Jeu}}</span></div>
+            </div>
+        </a>
+    {{else}}
+        <p>Aucune carte pour le moment.</p>
+    {{/each}}
+</div>

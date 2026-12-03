@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{titre}}</title>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/card-preview.css">
 </head>
 <body>
     <nav>
@@ -20,12 +21,24 @@
 
     <nav class="navbar">
         <div class="nav-container">
-            <a href="/boosters" class="nav-logo">TCG Collection</a>
+            {{#if utilisateur.isAdmin}}
+                <a href="/styles" class="nav-logo">TCG Collection</a>
+            {{else}}
+                <a href="/boosters" class="nav-logo">TCG Collection</a>
+            {{/if}}
 
             <div class="nav-links">
                 <a href="/">Accueil</a>
-                <a href="/boosters">Boosters</a>
-                <a href="/collection">Collection</a>
+                {{#if utilisateur.isAdmin}}
+                    <a href="/boosters/gestion">Gérer les boosters</a>
+                    <a href="/boosters/new">Créer un booster</a>
+                    <a href="/styles">Styles</a>
+                    <a href="/jeux">Jeux</a>
+                    <a href="/cartes">Cartes</a>
+                {{else}}
+                    <a href="/boosters">Boosters</a>
+                    <a href="/collection">Ma collection</a>
+                {{/if}}
             </div>
         </div>
     </nav>

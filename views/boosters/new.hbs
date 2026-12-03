@@ -1,0 +1,84 @@
+<h1>Créer un booster</h1>
+
+{{#if erreur}}
+    <p class="erreur">{{erreur}}</p>
+{{/if}}
+{{#if succes}}
+    <p class="succes">Le booster a été créé.</p>
+{{/if}}
+
+<form action="/boosters" method="post" enctype="multipart/form-data">
+    <p>Pour qu’un booster puisse être ouvert, il faut au moins une carte parmi les jeux choisis. Tu peux <a href="/cartes/new">créer une carte</a> avant de continuer.</p>
+    <p>
+        <label for="Nom">Nom du booster</label>
+        <input id="Nom" name="Nom" type="text" value="{{nom}}" required>
+    </p>
+
+    <p>
+        <label for="Nmbr_cartes">Nombre de cartes à tirer à l’ouverture</label>
+        <input id="Nmbr_cartes" name="Nmbr_cartes" type="number" min="1" value="{{nombreCartes}}" required>
+    </p>
+
+    <p>
+        <label for="StyleGraphique">Style graphique</label>
+        <select id="StyleGraphique" name="StyleGraphique">
+            {{#each stylesGraphiques}}
+                <option value="{{value}}" {{#if selected}}selected{{/if}}>{{nom}}</option>
+            {{/each}}
+        </select>
+    </p>
+
+    <p>
+        <label for="Image">Image du booster (PNG, JPEG ou GIF, facultative)</label>
+        <input id="Image" name="Image" type="file" accept="image/png,image/jpeg,image/gif" onchange="afficherApercu(this)">
+    </p>
+    <p>Une image téléversée remplacera le visuel du style graphique choisi.</p>
+    <p><img id="apercu-image" alt="Aperçu de l’image du booster" style="display:none; max-width:200px; max-height:280px;"></p>
+
+    <p>
+        <label for="MiseEnAvant">Mettre en avant</label>
+        <input id="MiseEnAvant" name="MiseEnAvant" type="checkbox" value="1" {{#if miseEnAvant}}checked{{/if}}>
+    </p>
+
+    <p>
+        <label for="Id_Style">Style de jeu (facultatif)</label>
+        <select id="Id_Style" name="Id_Style">
+            <option value="">Tous les styles</option>
+            {{#each styles}}
+                <option value="{{Id_Style}}" {{#if selected}}selected{{/if}}>{{Nom}}</option>
+            {{/each}}
+        </select>
+    </p>
+
+    <fieldset>
+        <legend>Jeux vidéo (facultatif)</legend>
+        {{#each jeux}}
+            <p>
+                <label>
+                    <input type="checkbox" name="Jeux" value="{{Id_Jeu}}" {{#if selected}}checked{{/if}}>
+                    {{Nom}} — {{NomStyle}}
+                </label>
+            </p>
+        {{else}}
+            <p>Aucun jeu n’est encore créé.</p>
+        {{/each}}
+    </fieldset>
+
+    <p>Choisis un style, un ou plusieurs jeux, ou les deux. Si tu choisis les deux, seuls les jeux de ce style seront pris en compte.</p>
+    <button type="submit">Créer le booster</button>
+</form>
+
+<p><a href="/boosters/gestion">Retour à la gestion des boosters</a></p>
+<script>
+    function afficherApercu(champ) {
+        const apercu = document.getElementById("apercu-image");
+        const fichier = champ.files && champ.files[0];
+        if (!fichier) {
+            apercu.removeAttribute("src");
+            apercu.style.display = "none";
+            return;
+        }
+        apercu.src = URL.createObjectURL(fichier);
+        apercu.style.display = "block";
+    }
+</script>

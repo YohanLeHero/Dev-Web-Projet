@@ -1,0 +1,72 @@
+<h1>Nouvelle carte</h1>
+<form method="post" action="/cartes" enctype="multipart/form-data">
+    <p><label for="Nom_Personage">Nom du personnage</label><input id="Nom_Personage" name="Nom_Personage" type="text" required oninput="mettreAJourApercu()"></p>
+    <p><label for="Description">Description</label><textarea id="Description" name="Description" oninput="mettreAJourApercu()"></textarea></p>
+    <p><label for="Image">Image du personnage (PNG, JPEG ou GIF)</label><input id="Image" name="Image" type="file" accept="image/png,image/jpeg,image/gif" onchange="afficherApercu(this)"></p>
+    <p><label for="Rarete">Rareté</label><select id="Rarete" name="Rarete" required onchange="mettreAJourApercu()">
+        <option value="">Choisir une rareté</option>
+        {{#each raretes}}<option value="{{valeur}}" {{#if selected}}selected{{/if}}>{{valeur}}</option>{{/each}}
+    </select></p>
+    <p><label for="Id_Jeu">Jeu</label><select id="Id_Jeu" name="Id_Jeu" required onchange="mettreAJourApercu()">
+        <option value="">Choisir un jeu</option>
+        {{#each jeux}}<option value="{{Id_Jeu}}" {{#if selected}}selected{{/if}}>{{Nom}}</option>{{/each}}
+    </select></p>
+    <p><label for="MiseEnAvant">Mis en avant</label><input id="MiseEnAvant" name="MiseEnAvant" type="checkbox" value="1"></p>
+
+    <section class="card-preview-section" aria-live="polite">
+        <h2>Aperçu de la carte</h2>
+        <article class="card-preview card-preview--commune" id="carte-apercu">
+            <div class="card-preview__art">
+                <img id="apercu-image" alt="" hidden>
+                <span id="apercu-placeholder">Choisis une image</span>
+            </div>
+            <div class="card-preview__info">
+                <h3 id="apercu-nom">Nom du personnage</h3>
+                <p id="apercu-description">Description de la carte</p>
+                <div class="card-preview__footer">
+                    <span id="apercu-rarete">Rareté</span>
+                    <span id="apercu-jeu">Jeu</span>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <button type="submit">Créer</button>
+</form>
+<p><a href="/cartes">Retour à la liste des cartes</a></p>
+<script>
+    let urlApercuCarte = null;
+
+    function mettreAJourApercu() {
+        const nom = document.getElementById("Nom_Personage").value.trim();
+        const description = document.getElementById("Description").value.trim();
+        const rarete = document.getElementById("Rarete");
+        const jeu = document.getElementById("Id_Jeu");
+        const carte = document.getElementById("carte-apercu");
+        const classeRarete = (rarete.value || "commune")
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+        carte.className = `card-preview card-preview--${classeRarete}`;
+        document.getElementById("apercu-nom").textContent = nom || "Nom du personnage";
+        document.getElementById("apercu-description").textContent = description || "Description de la carte";
+        document.getElementById("apercu-rarete").textContent = rarete.value || "Rareté";
+        document.getElementById("apercu-jeu").textContent = jeu.value ? jeu.options[jeu.selectedIndex].text : "Jeu";
+    }
+
+    function afficherApercu(champ) {
+        const image = document.getElementById("apercu-image");
+        const fichier = champ.files && champ.files[0];
+        if (urlApercuCarte) URL.revokeObjectURL(urlApercuCarte);
+        if (!fichier) {
+            image.hidden = true;
+            document.getElementById("apercu-placeholder").hidden = false;
+            return;
+        }
+        urlApercuCarte = URL.createObjectURL(fichier);
+        image.src = urlApercuCarte;
+        image.hidden = false;
+        document.getElementById("apercu-placeholder").hidden = true;
+    }
+
+    mettreAJourApercu();
+</script>
