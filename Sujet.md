@@ -27,9 +27,30 @@ utilisateur
 booster
 jeu-style-jeu
 collection
+plus de détails dans le mcd et mld dans schema_table
 
 Relations :
 Cartes --1,1-- possède --1,n-- Jeux 
 Jeux --1,1-- Jeu-StyleJeu --1,n-- StylesDeJeu
 Cartes --0,n-- Collection --0,n-- Utilisateurs
 Cartes --0,n-- Contient --1,n-- Boosters
+Plus de détails dans le mcd et mld dans schema_table
+
+Entités gérables :
+Cartes
+Boosters
+Jeux
+StylesDeJeu
+
+Contenu du seed :
+Cartes
+Jeu
+Booster
+StylesDeJeu
+Utilisateurs
+
+
+Mise en avants des boosters sur la page d'accueil 
+
+
+
