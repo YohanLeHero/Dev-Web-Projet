@@ -7,18 +7,10 @@ import {
     Collection,
     Cartes,
     Jeux,
-    StylesDeJeu,
-    Utilisateurs
+    StylesDeJeu
 } from "../db/schema.js";
 
 const router = express.Router();
-
-function getUser() {
-    return db.select()
-        .from(Utilisateurs)
-        .limit(1)
-        .get();
-}
 
 function getCollection(userId, filters = {}) {
     if (!userId) return [];
@@ -64,14 +56,12 @@ function getCollection(userId, filters = {}) {
 
 router.get("/", (req, res) => {
     try {
-        const user = getUser();
-
         const cartes = getCollection(
-            user?.Id_Utilisateur,
+            req.session.utilisateur.id,
             req.query
         );
 
-        const userId = user?.Id_Utilisateur ?? -1;
+        const userId = req.session.utilisateur.id;
 
         const games = db.selectDistinct({
             Nom: Jeux.Nom
@@ -127,10 +117,8 @@ router.get("/", (req, res) => {
 
 router.get("/data", (req, res) => {
     try {
-        const user = getUser();
-
         res.json({
-            cards: getCollection(user?.Id_Utilisateur, req.query)
+            cards: getCollection(req.session.utilisateur.id, req.query)
         });
     } catch (error) {
         console.error(error);

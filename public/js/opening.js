@@ -65,6 +65,13 @@ document.addEventListener("DOMContentLoaded", () => {
         cardGame.textContent = current.Nom_Jeu || "";
 
         cardRarity.textContent = current.Rarete || "Commun";
+        const raritySlug = (current.Rarete || "commune")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-");
+        card.dataset.rarity = raritySlug;
+        cardRarity.dataset.rarity = raritySlug;
 
         currentNumber.textContent = index + 1;
         totalNumber.textContent = cards.length;

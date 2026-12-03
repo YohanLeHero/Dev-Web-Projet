@@ -1,0 +1,9 @@
+<h1>Jeux du style {{style.Nom}}</h1>
+<ul>
+    {{#each jeux}}
+        <li><a href="/jeux/{{Id_Jeu}}">{{Nom}}</a></li>
+    {{else}}
+        <li>Aucun jeu associé à ce style.</li>
+    {{/each}}
+</ul>
+<p><a href="/styles/{{style.Id_Style}}">Retour au style</a></p>

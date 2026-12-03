@@ -1,0 +1,15 @@
+<h1>Modifier le jeu {{jeu.Nom}}</h1>
+<form method="post" action="/jeux/{{jeu.Id_Jeu}}" enctype="multipart/form-data">
+    <p><label for="Nom">Nom</label><input id="Nom" name="Nom" type="text" value="{{jeu.Nom}}" required></p>
+    <p><label for="Studio">Studio</label><input id="Studio" name="Studio" type="text" value="{{jeu.Studio}}"></p>
+    <p><label for="Description">Description</label><textarea id="Description" name="Description">{{jeu.Description}}</textarea></p>
+    <p><label for="Date_Sortie">Date de sortie</label><input id="Date_Sortie" name="Date_Sortie" type="date" value="{{jeu.Date_Sortie}}"></p>
+    {{#if jeu.Image}}<p><img id="apercu" src="/jeux/{{jeu.Id_Jeu}}/image" alt="Image actuelle de {{jeu.Nom}}" style="max-width:200px;"></p>{{else}}<p><img id="apercu" alt="Aperçu de l'image" style="display:none; max-width:200px;"></p>{{/if}}
+    <p><label for="Image">Nouvelle image (PNG, JPEG ou GIF, facultatif)</label><input id="Image" name="Image" type="file" accept="image/png,image/jpeg,image/gif" onchange="const f=this.files[0]; const a=document.getElementById('apercu'); if (f) { a.src=window.URL.createObjectURL(f); a.style.display='block'; }"></p>
+    <p><label for="MiseEnAvant">Mis en avant</label><input id="MiseEnAvant" name="MiseEnAvant" type="checkbox" value="1" {{#if jeu.MiseEnAvant}}checked{{/if}}></p>
+    <p><label for="Id_Style">Style</label><select id="Id_Style" name="Id_Style" required>
+        {{#each styles}}<option value="{{Id_Style}}" {{#if selected}}selected{{/if}}>{{Nom}}</option>{{/each}}
+    </select></p>
+    <button type="submit">Enregistrer</button>
+</form>
+<p><a href="/jeux/{{jeu.Id_Jeu}}">Retour au jeu</a></p>

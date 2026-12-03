@@ -1,0 +1,72 @@
+<h1>Modifier la carte {{carte.Nom_Personage}}</h1>
+<form method="post" action="/cartes/{{carte.Id_Carte}}" enctype="multipart/form-data">
+    <p><label for="Nom_Personage">Nom du personnage</label><input id="Nom_Personage" name="Nom_Personage" type="text" value="{{carte.Nom_Personage}}" required oninput="mettreAJourApercu()"></p>
+    <p><label for="Description">Description</label><textarea id="Description" name="Description" oninput="mettreAJourApercu()">{{carte.Description}}</textarea></p>
+    <p><label for="Image">Nouvelle image (PNG, JPEG ou GIF, facultatif)</label><input id="Image" name="Image" type="file" accept="image/png,image/jpeg,image/gif" onchange="afficherApercu(this)"></p>
+    <p>Laisse ce champ vide pour conserver l’image actuelle.</p>
+    <p><label for="Rarete">Rareté</label><select id="Rarete" name="Rarete" required onchange="mettreAJourApercu()">
+        {{#each raretes}}<option value="{{valeur}}" {{#if selected}}selected{{/if}}>{{valeur}}</option>{{/each}}
+    </select></p>
+    <p><label for="Id_Jeu">Jeu</label><select id="Id_Jeu" name="Id_Jeu" required onchange="mettreAJourApercu()">
+        {{#each jeux}}<option value="{{Id_Jeu}}" {{#if selected}}selected{{/if}}>{{Nom}}</option>{{/each}}
+    </select></p>
+    <p><label for="MiseEnAvant">Mis en avant</label><input id="MiseEnAvant" name="MiseEnAvant" type="checkbox" value="1" {{#if carte.MiseEnAvant}}checked{{/if}}></p>
+
+    <section class="card-preview-section" aria-live="polite">
+        <h2>Aperçu de la carte</h2>
+        <article class="card-preview card-preview--commune" id="carte-apercu">
+            <div class="card-preview__art">
+                {{#if carte.Image}}
+                    <img id="apercu-image" src="/api/cards/{{carte.Id_Carte}}/image" alt="">
+                    <span id="apercu-placeholder" hidden>Choisis une image</span>
+                {{else}}
+                    <img id="apercu-image" alt="" hidden>
+                    <span id="apercu-placeholder">Choisis une image</span>
+                {{/if}}
+            </div>
+            <div class="card-preview__info">
+                <h3 id="apercu-nom">{{carte.Nom_Personage}}</h3>
+                <p id="apercu-description">{{#if carte.Description}}{{carte.Description}}{{else}}Description de la carte{{/if}}</p>
+                <div class="card-preview__footer">
+                    <span id="apercu-rarete">{{carte.Rarete}}</span>
+                    <span id="apercu-jeu"></span>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <button type="submit">Enregistrer</button>
+</form>
+<p><a href="/cartes/{{carte.Id_Carte}}">Retour à la carte</a></p>
+<script>
+    let urlApercuCarte = null;
+
+    function mettreAJourApercu() {
+        const nom = document.getElementById("Nom_Personage").value.trim();
+        const description = document.getElementById("Description").value.trim();
+        const rarete = document.getElementById("Rarete");
+        const jeu = document.getElementById("Id_Jeu");
+        const carte = document.getElementById("carte-apercu");
+        const classeRarete = (rarete.value || "commune")
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+        carte.className = `card-preview card-preview--${classeRarete}`;
+        document.getElementById("apercu-nom").textContent = nom || "Nom du personnage";
+        document.getElementById("apercu-description").textContent = description || "Description de la carte";
+        document.getElementById("apercu-rarete").textContent = rarete.value || "Rareté";
+        document.getElementById("apercu-jeu").textContent = jeu.value ? jeu.options[jeu.selectedIndex].text : "Jeu";
+    }
+
+    function afficherApercu(champ) {
+        const image = document.getElementById("apercu-image");
+        const fichier = champ.files && champ.files[0];
+        if (urlApercuCarte) URL.revokeObjectURL(urlApercuCarte);
+        if (!fichier) return;
+        urlApercuCarte = URL.createObjectURL(fichier);
+        image.src = urlApercuCarte;
+        image.hidden = false;
+        document.getElementById("apercu-placeholder").hidden = true;
+    }
+
+    mettreAJourApercu();
+</script>

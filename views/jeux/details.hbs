@@ -1,0 +1,12 @@
+<h1>{{jeu.Nom}}</h1>
+<p>Identifiant : {{jeu.Id_Jeu}}</p>
+<p>Studio : {{#if jeu.Studio}}{{jeu.Studio}}{{else}}Non renseigné{{/if}}</p>
+<p>Description : {{#if jeu.Description}}{{jeu.Description}}{{else}}Aucune description{{/if}}</p>
+<p>Date de sortie : {{#if jeu.Date_Sortie}}{{jeu.Date_Sortie}}{{else}}Non renseignée{{/if}}</p>
+<p>Mis en avant : {{#if jeu.MiseEnAvant}}Oui{{else}}Non{{/if}}</p>
+{{#if jeu.Image}}<p class="game-detail-art"><img class="game-detail-image" src="/jeux/{{jeu.Id_Jeu}}/image" alt="{{jeu.Nom}}"></p>{{/if}}
+<p>Style : {{#if style}}<a href="/styles/{{style.Id_Style}}">{{style.Nom}}</a>{{else}}Aucun style{{/if}}</p>
+<p><a href="/jeux/{{jeu.Id_Jeu}}/cartes">Voir les cartes de ce jeu</a></p>
+<p><a href="/jeux/{{jeu.Id_Jeu}}/edit">Modifier</a></p>
+<form method="post" action="/jeux/{{jeu.Id_Jeu}}/delete"><button type="submit">Supprimer</button></form>
+<p><a href="/jeux">Retour à la liste des jeux</a></p>

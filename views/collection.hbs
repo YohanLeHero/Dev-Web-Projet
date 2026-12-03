@@ -42,7 +42,8 @@
     <div class="collection-grid" id="collection-grid">
         {{#each cartes}}
             <article
-                class="collection-card"
+                class="card-preview collection-card"
+                data-rarity="{{this.Rarete}}"
                 data-name="{{this.Nom_Personage}}"
                 data-game="{{this.Nom_Jeu}}"
                 data-genre="{{this.Nom_Style}}"
@@ -50,14 +51,8 @@
                 data-image="/api/cards/{{this.Id_Carte}}/image"
                 data-description="{{this.Description}}"
             >
-                <div class="collection-image-container">
-                    <img
-                        src="/api/cards/{{this.Id_Carte}}/image"
-                        alt="{{this.Nom_Personage}}"
-                        class="collection-image"
-                        loading="lazy"
-                    >
-
+                <div class="card-preview__art">
+                    <img src="/api/cards/{{this.Id_Carte}}/image" alt="{{this.Nom_Personage}}" loading="lazy">
                     {{#if this.Quantite}}
                         {{#if (gt this.Quantite 1)}}
                             <span class="duplicate-badge">×{{this.Quantite}}</span>
@@ -65,10 +60,10 @@
                     {{/if}}
                 </div>
 
-                <div class="collection-card-info">
+                <div class="card-preview__info">
                     <h3>{{this.Nom_Personage}}</h3>
-                    <p>{{this.Nom_Jeu}}</p>
-                    <span class="rarity-tag">{{this.Rarete}}</span>
+                    <p>{{#if this.Description}}{{this.Description}}{{else}}Description de la carte{{/if}}</p>
+                    <div class="card-preview__footer"><span>{{this.Rarete}}</span><span>{{this.Nom_Jeu}}</span></div>
                 </div>
             </article>
         {{else}}

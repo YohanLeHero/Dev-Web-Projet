@@ -1,0 +1,26 @@
+<h1>{{booster.Nom}}</h1>
+
+{{#if erreur}}<p class="erreur">{{erreur}}</p>{{/if}}
+
+<p>Identifiant : {{booster.Id_Booster}}</p>
+<p>Style graphique : {{styleGraphique}}</p>
+{{#if booster.Image}}<p><img src="/boosters/{{booster.Id_Booster}}/image" alt="{{booster.Nom}}" style="max-width:200px; max-height:280px;"></p>{{/if}}
+<p>Cartes tirées à chaque ouverture : {{booster.Nmbr_cartes}}</p>
+<p>Mis en avant : {{#if booster.MiseEnAvant}}Oui{{else}}Non{{/if}}</p>
+<p>Styles : {{#each styles}}{{this}}{{#unless @last}}, {{/unless}}{{else}}Aucun{{/each}}</p>
+<p>Jeux : {{#each jeux}}{{this}}{{#unless @last}}, {{/unless}}{{else}}Aucun{{/each}}</p>
+
+<h2>Cartes incluses ({{nombreCartes}})</h2>
+<ul>
+    {{#each cartes}}
+        <li>{{Nom_Personnage}} — {{Nom_Jeu}} ({{Nom_Style}})</li>
+    {{else}}
+        <li>Aucune carte associée.</li>
+    {{/each}}
+</ul>
+
+<p><a href="/boosters/gestion/{{booster.Id_Booster}}/edit">Modifier ce booster</a></p>
+<form action="/boosters/gestion/{{booster.Id_Booster}}/delete" method="post">
+    <button type="submit">Supprimer ce booster</button>
+</form>
+<p><a href="/boosters/gestion">Retour à la liste</a></p>

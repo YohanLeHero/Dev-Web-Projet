@@ -1,0 +1,156 @@
+.card-preview-section {
+    margin: 1.5rem 0;
+}
+
+.card-preview {
+    --rarity-color: #8793a3;
+    width: min(100%, 260px);
+    aspect-ratio: 5 / 7;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: #fff;
+    background: #141a24;
+    border: 6px solid var(--rarity-color);
+    border-radius: 7px;
+    box-shadow: 0 0 0 3px rgb(255 255 255 / 12%), 0 10px 24px rgb(0 0 0 / 35%);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.card-preview--rare {
+    --rarity-color: #3986e8;
+}
+
+.card-preview--peu-commune,
+.card-preview[data-rarity="peu commune" i],
+.card-preview[data-rarity="uncommon" i] {
+    --rarity-color: #65a9c5;
+}
+
+.card-preview--epique {
+    --rarity-color: #a64ce0;
+}
+
+.card-preview--legendaire {
+    --rarity-color: #e6ad35;
+}
+
+.card-preview--mythique {
+    --rarity-color: #ed4e67;
+}
+
+.card-preview[data-rarity="rare" i] {
+    --rarity-color: #3986e8;
+}
+
+.card-preview[data-rarity="épique" i],
+.card-preview[data-rarity="epique" i] {
+    --rarity-color: #a64ce0;
+}
+
+.card-preview[data-rarity="légendaire" i],
+.card-preview[data-rarity="legendaire" i] {
+    --rarity-color: #e6ad35;
+}
+
+.card-preview[data-rarity="mythique" i] {
+    --rarity-color: #ed4e67;
+}
+
+.card-preview[data-rarity="commune" i] {
+    --rarity-color: #8793a3;
+}
+
+.card-preview__art {
+    min-height: 0;
+    flex: 1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: #c9d0dc;
+    background: linear-gradient(145deg, #30394a, #111720);
+}
+
+.card-preview__art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-preview__art [hidden] {
+    display: none !important;
+}
+
+.card-preview__info {
+    padding: 12px 14px;
+    background: #141a24;
+    text-align: center;
+}
+
+.card-preview__info h3,
+.card-preview__info p {
+    margin: 0 0 7px;
+}
+
+.card-preview__info h3 {
+    font-size: 1rem;
+}
+
+.card-preview__info p {
+    min-height: 1.2em;
+    color: #c9d0dc;
+    font-size: 0.85rem;
+}
+
+.card-preview__footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--rarity-color);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.card-catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    align-items: start;
+    gap: 24px;
+    margin: 20px 0;
+}
+
+.card-preview.card-catalog-card,
+.card-preview.collection-card {
+    width: min(100%, 260px);
+    margin: 0;
+    border-radius: 7px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.card-preview.card-catalog-card:hover,
+.card-preview.collection-card:hover {
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.card-preview.collection-card {
+    position: relative;
+    cursor: pointer;
+}
+
+.collection-card .card-preview__art {
+    position: relative;
+}
+
+.card-detail-preview {
+    margin: 22px 0;
+}
+
+@media (max-width: 600px) {
+    .card-catalog-grid {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+        gap: 16px;
+    }
+}

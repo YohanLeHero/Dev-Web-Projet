@@ -18,14 +18,16 @@ const router = express.Router();
 
 // Пока используем первого пользователя из базы.
 // Позже подключим полноценную авторизацию.
-function getUser() {
+function getUser(req) {
+    const userId = req.session.utilisateur.id;
     return db.select()
         .from(Utilisateurs)
-        .limit(1)
+        .where(eq(Utilisateurs.Id_Utilisateur, userId))
         .get();
 }
 
 function getImageType(image) {
+
     if (image.toString("utf8").trimStart().startsWith("<svg")) {
         return "image/svg+xml";
     }
@@ -160,7 +162,7 @@ router.post("/:id/open", (req, res) => {
             });
         }
 
-        const user = getUser();
+        const user = getUser(req);
 
         if (!user) {
             return res.status(400).json({

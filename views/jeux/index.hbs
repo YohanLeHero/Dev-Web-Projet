@@ -1,0 +1,9 @@
+<h1>Jeux</h1>
+<p><a href="/jeux/new">Créer un jeu</a></p>
+<ul class="game-list">
+    {{#each jeux}}
+        <li><a href="/jeux/{{Id_Jeu}}">{{#if Image}}<img class="game-list-image" src="/jeux/{{Id_Jeu}}/image" alt="">{{/if}}<span>{{Nom}}</span></a></li>
+    {{else}}
+        <li>Aucun jeu pour le moment.</li>
+    {{/each}}
+</ul>

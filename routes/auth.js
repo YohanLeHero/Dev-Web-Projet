@@ -11,7 +11,7 @@ const router = express.Router();
 router.get("/connexion", (req, res) => {
     // Déjà connecté : inutile de réafficher le formulaire
     if (req.session.utilisateur) {
-        return res.redirect("/");
+        return res.redirect(req.session.utilisateur.isAdmin ? "/styles" : "/boosters");
     }
     res.render("connexion", { titre: "Connexion" });
 });
@@ -46,7 +46,7 @@ router.post("/connexion", (req, res, next) => {
 
             req.session.save((err) => {
                 if (err) return next(err);
-                res.redirect("/");
+                res.redirect(utilisateur.IsAdmin ? "/styles" : "/boosters");
             });
         });
     } catch (error) {
@@ -56,7 +56,7 @@ router.post("/connexion", (req, res, next) => {
 
 // Déconnexion
 router.post("/deconnexion", (req, res) => {
-    req.session.destroy(() => res.redirect("/"));
+    req.session.destroy(() => res.redirect("/connexion"));
 });
 
 export default router;

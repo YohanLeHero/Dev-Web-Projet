@@ -1,0 +1,22 @@
+<h1>Gestion des boosters</h1>
+
+<p><a href="/boosters/new">Créer un booster</a></p>
+
+{{#each boosters}}
+    <article>
+        <h2><a href="/boosters/gestion/{{Id_Booster}}">{{Nom}}</a></h2>
+        <p>Cartes par ouverture : {{Nmbr_cartes}}</p>
+        <p>Style graphique : {{StyleGraphique}}</p>
+        <p>Mis en avant : {{#if MiseEnAvant}}Oui{{else}}Non{{/if}}</p>
+        <p>Cartes associées : {{NombreAssociees}}</p>
+        <p>Styles : {{#each Styles}}{{this}}{{#unless @last}}, {{/unless}}{{else}}Aucun{{/each}}</p>
+        <p>Jeux : {{#each Jeux}}{{this}}{{#unless @last}}, {{/unless}}{{else}}Aucun{{/each}}</p>
+        <p>
+            <a href="/boosters/gestion/{{Id_Booster}}">Voir</a>
+            <a href="/boosters/gestion/{{Id_Booster}}/edit">Modifier</a>
+        </p>
+    </article>
+{{else}}
+    <p>Aucun booster n’a été créé.</p>
+{{/each}}
+

@@ -1,0 +1,17 @@
+<article class="card-preview card-detail-preview" data-rarity="{{carte.Rarete}}">
+    <div class="card-preview__art">
+        {{#if carte.Image}}<img src="/api/cards/{{carte.Id_Carte}}/image" alt="{{carte.Nom_Personage}}">{{else}}<span>Choisis une image</span>{{/if}}
+    </div>
+    <div class="card-preview__info">
+        <h3>{{carte.Nom_Personage}}</h3>
+        <p>{{#if carte.Description}}{{carte.Description}}{{else}}Description de la carte{{/if}}</p>
+        <div class="card-preview__footer"><span>{{carte.Rarete}}</span><span>{{#if jeu}}{{jeu.Nom}}{{else}}Jeu introuvable{{/if}}</span></div>
+    </div>
+</article>
+<p>Identifiant : {{carte.Id_Carte}}</p>
+<p>Rareté : {{carte.Rarete}}</p>
+<p>Mis en avant : {{#if carte.MiseEnAvant}}Oui{{else}}Non{{/if}}</p>
+<p>Jeu : {{#if jeu}}<a href="/jeux/{{jeu.Id_Jeu}}">{{jeu.Nom}}</a>{{else}}Jeu introuvable{{/if}}</p>
+<p><a href="/cartes/{{carte.Id_Carte}}/edit">Modifier</a></p>
+<form method="post" action="/cartes/{{carte.Id_Carte}}/delete"><button type="submit">Supprimer</button></form>
+<p><a href="/cartes">Retour à la liste des cartes</a></p>

@@ -1,0 +1,7 @@
+<h1>{{style.Nom}}</h1>
+<p>Identifiant : {{style.Id_Style}}</p>
+<p>Description : {{#if style.Description}}{{style.Description}}{{else}}Aucune description{{/if}}</p>
+<p><a href="/styles/{{style.Id_Style}}/jeux">Voir les jeux de ce style</a></p>
+<p><a href="/styles/{{style.Id_Style}}/edit">Modifier</a></p>
+<form method="post" action="/styles/{{style.Id_Style}}/delete"><button type="submit">Supprimer</button></form>
+<p><a href="/styles">Retour à la liste des styles</a></p>
