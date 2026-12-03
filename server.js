@@ -14,6 +14,7 @@ import cardsRouter from "./routes/cards.js";
 import boostersRouter from "./routes/boosters.js";
 import collectionRouter from "./routes/collection.js";
 import pagesRouter from "./routes/pages.js";
+import frontPageRouter from "./routes/frontPage.js";
 //import allCardsRouter from "./routes/allCard.js";
 import { db } from "./db/db.js";
 import { Cartes, Jeux, StylesDeJeu } from "./db/schema.js";
@@ -38,10 +39,6 @@ app.set("views", path.join(__dirname, "views"));
 app.use("/api/cards", cardsRouter);
 app.use("/boosters", boostersRouter);
 app.use("/collection", collectionRouter);
-
-app.get("/", (req, res) => {
-    res.redirect("/boosters");
-});
 // Lecture des formulaires (req.body)
 app.use(express.urlencoded({ extended: false }));
 
@@ -57,6 +54,7 @@ app.use(session({
 app.use(chargerUtilisateur);
 
 // Routes
+app.use("/", frontPageRouter);
 app.use("/", authRouter);
 app.use("/api/cards", cardsRouter);
 //app.use("/allCards", allCardsRouter);
