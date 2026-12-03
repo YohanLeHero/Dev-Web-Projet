@@ -19,6 +19,29 @@
 	{{/if}}
 </section>
 
+<section class="home-section" aria-labelledby="featured-boosters-title">
+	<header class="page-header">
+		<p class="page-eyebrow">À LA UNE</p>
+		<h2 id="featured-boosters-title">Boosters mis en avant</h2>
+	</header>
+	<div class="featured-booster-row">
+		{{#each boostersMisEnAvant}}
+			<article class="home-card featured-booster-card">
+				<a href="/boosters/{{this.Id_Booster}}/open" class="featured-booster-link">
+					{{#if this.Image}}
+						<img src="{{this.Image}}" alt="Illustration de {{this.Nom}}">
+					{{else}}
+						<div class="home-card-image-placeholder" aria-hidden="true"></div>
+					{{/if}}
+					<h3>{{this.Nom}}</h3>
+				</a>
+			</article>
+		{{else}}
+			<p class="empty-message">Aucun booster n'est mis en avant pour le moment.</p>
+		{{/each}}
+	</div>
+</section>
+
 <section class="home-section" aria-label="Explorer la collection TCG">
 	<div class="home-card-grid">
 		<article class="home-card">

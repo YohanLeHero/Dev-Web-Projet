@@ -38,6 +38,20 @@ function toImageDataUrl(image) {
 }
 
 router.get('/', (req, res) => {
+    const boostersMisEnAvant = db.select({
+        Id_Booster: Boosters.Id_Booster,
+        Nom: Boosters.Nom,
+        Nmbr_cartes: Boosters.Nmbr_cartes,
+        Image: Boosters.Image
+    })
+        .from(Boosters)
+        .where(eq(Boosters.MiseEnAvant, true))
+        .all()
+        .map((booster) => ({
+            ...booster,
+            Image: booster.Image ? toImageDataUrl(booster.Image) : null
+        }));
+
     const boosterImages = db.select({ Image: Boosters.Image })
         .from(Boosters)
         .where(isNotNull(Boosters.Image))
@@ -62,6 +76,7 @@ router.get('/', (req, res) => {
 
     res.render('frontPage', {
         titre: "TCG Collection",
+        boostersMisEnAvant,
         boosterImage,
         cardImage
     });
